@@ -13,6 +13,7 @@
     if (!a) return;
     var h = a.getAttribute('href');
     if (h.indexOf('wa.me') > -1) gtag('event', 'whatsapp_click', {link_text: a.textContent.trim()});
+    else if (h.indexOf('t.me/') > -1) gtag('event', 'telegram_click', {link_text: a.textContent.trim()});
     else if (h.indexOf('mailto:') === 0) gtag('event', 'email_click', {link_text: a.textContent.trim(), email: h.slice(7).split('?')[0]});
   });
 </script>
@@ -51,6 +52,7 @@ header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid v
 .btn:hover{transform:translateY(-1px)}
 .btn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .btn.wa{background:#1f9d55;color:#fff}
+.btn.tg{background:#229ed9;color:#fff}
 .btn.blue{background:var(--blue);color:#fff}
 .btn.ghost{border:2px solid var(--blue);color:var(--blue);background:#fff}
 .nav .btn{min-height:42px;padding:0 16px;font-size:16px}
@@ -208,6 +210,7 @@ footer a{color:#fff}
     <p class="sub">Questions, a tech help appointment, or want to hear when we open? Reach out any way you like.</p>
     <div class="ways">
       <div class="way"><h3>WhatsApp</h3><p>The fastest way to reach us.</p><div class="addr">+1 (929) 639-9090</div><a class="btn wa" href="https://wa.me/19296399090" target="_blank" rel="noopener">Open WhatsApp</a></div>
+      <div class="way"><h3>Telegram</h3><p>Message us in English or Russian.</p><div class="addr">@maksot_nyc</div><a class="btn tg" href="https://t.me/maksot_nyc" target="_blank" rel="noopener">Open Telegram</a></div>
       <div class="way"><h3>Email</h3><p>For questions and appointments.</p><div class="addr">info@maksot.com</div><a class="btn blue" href="mailto:info@maksot.com">Send an email</a></div>
       <div class="way"><h3>Print files</h3><p>Send your files ahead and pick them up later.</p><div class="addr">print@maksot.com</div><a class="btn ghost" href="mailto:print@maksot.com?subject=Print%20order">Send files</a></div>
       <div class="way"><h3>Opening news</h3><p>Be the first to know when the store opens.</p><div class="addr">info@maksot.com</div><a class="btn ghost" href="mailto:info@maksot.com?subject=Let%20me%20know%20when%20you%20open">Notify me</a></div>
@@ -219,7 +222,7 @@ footer a{color:#fff}
 <footer class="band">
   <div class="wrap">
     <span>© <span id="y">2026</span> Maksot Corp. · New York City</span>
-    <span><a href="mailto:info@maksot.com">info@maksot.com</a> · <a href="https://wa.me/19296399090" target="_blank" rel="noopener">WhatsApp</a></span>
+    <span><a href="mailto:info@maksot.com">info@maksot.com</a> · <a href="https://wa.me/19296399090" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://t.me/maksot_nyc" target="_blank" rel="noopener">Telegram</a></span>
   </div>
 </footer>
 <script>{const y=document.getElementById('y');if(y)y.textContent=new Date().getFullYear();}</script>
