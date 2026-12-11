@@ -94,6 +94,23 @@ h2{font-size:clamp(30px,3.4vw,40px);line-height:1.08;letter-spacing:-.02em;margi
 .way p{margin:0 0 8px;color:var(--muted);font-size:15px}
 .way .addr{font-weight:600;overflow-wrap:anywhere}
 .way .btn{margin-top:auto;align-self:flex-start}
+.svc-head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end;margin-bottom:8px}
+.svc-head .sub{margin-bottom:0}
+.svc-cta .note{margin-top:12px}
+.svc-title{font-size:22px;color:var(--blue);margin:34px 0 12px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(24px,4vw,56px)}
+.cols .list+.list{border-top:1px solid var(--line)}
+.pkgs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pkg{border:1px solid var(--line);border-radius:16px;padding:22px 24px;background:#fff}
+.pkg.plus{border:2px solid var(--blue);background:var(--sky)}
+.pkg-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.pkg-top b{font-size:20px}
+.pkg-price{font-size:28px;font-weight:700;color:var(--blue);white-space:nowrap}
+.pkg p{color:var(--muted);font-size:15px;margin:4px 0 12px}
+.ticks{list-style:none;margin:0;padding:0}
+.ticks li{position:relative;padding:5px 0 5px 26px;font-size:15px}
+.ticks li:before{content:"✓";position:absolute;left:0;color:var(--red);font-weight:700}
+@media(max-width:860px){.svc-head,.cols,.pkgs{grid-template-columns:minmax(0,1fr)}.cols .list+.list{border-top:0}}
 footer{background:var(--ink);color:#c5cbe0;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer a{color:#fff}
@@ -142,27 +159,60 @@ section[id]{scroll-margin-top:72px}
 </section>
 
 <section class="band" id="services">
-  <div class="wrap now">
-    <div>
-      <h2>Tech help, available now</h2>
-      <p class="sub">The store is on its way, but you don't have to wait. Message us and we'll set up a time that works for you.</p>
-      <div class="cta"><a class="btn blue" href="https://wa.me/19296399090" target="_blank" rel="noopener">Book a time</a></div>
-      <p class="note">You get a printed &amp; emailed summary after every service. We never ask for or keep your passwords, PINs, SSN or banking details.</p>
+  <div class="wrap">
+    <div class="svc-head">
+      <div>
+        <h2>Tech help, available now</h2>
+        <p class="sub">The store is on its way, but you don't have to wait. Message us and we'll set up a time that works for you.</p>
+      </div>
+      <div class="svc-cta">
+        <a class="btn blue" href="https://wa.me/19296399090" target="_blank" rel="noopener">Book a time</a>
+        <p class="note">You get a printed &amp; emailed summary after every service. We never ask for or keep your passwords, PINs, SSN or banking details.</p>
+      </div>
     </div>
-    <ul class="list">
-      <li><div><b>Quick tech help</b><span>One question or fix, up to 15 minutes</span></div><div class="p">$19</div></li>
-      <li><div><b>Tech help session</b><span>One on one, up to 45 minutes ($59 for a full hour)</span></div><div class="p">$45</div></li>
-      <li><div><b>Phone or tablet setup, basic</b><span>Get your new device ready, up to 30 minutes</span></div><div class="p">$39</div></li>
-      <li><div><b>Phone or tablet setup, extended</b><span>Setup, main apps and settings explained, up to 60 minutes</span></div><div class="p">$59</div></li>
-      <li><div><b>Data transfer</b><span>Photos, contacts and apps to your new device</span></div><div class="p">from $59</div></li>
-      <li><div><b>Setup + data transfer</b><span>One old and one new device, up to 60 minutes</span></div><div class="p">$79</div></li>
-      <li><div><b>Phone bill check</b><span>Up to 30 minutes; we explain your charges and options</span></div><div class="p">$29</div></li>
-      <li><div><b>Online Safety Check</b><span>We check suspicious texts and calls, turn on 2-step verification and spam filters, and put your number on the free Do Not Call list</span></div><div class="p">$59</div></li>
-      <li><div><b>Photo &amp; Storage Rescue</b><span>Phone full? We free up space and back up your photos safely</span></div><div class="p">$59</div></li>
-      <li><div><b>Small Business Starter</b><span>Google Business Profile, WhatsApp Business, a QR code for Google reviews and account security. Set up with you, in your name</span></div><div class="p">$199</div></li>
-      <li><div><b>Small Business Starter Plus</b><span>Everything in Starter, plus your own domain and business email (Google Workspace). Domain and email fees are paid separately</span></div><div class="p">$299</div></li>
-      <li><div><b>Home tech help</b><span>We come to you, first hour; $35 per extra 30 minutes</span></div><div class="p">$99</div></li>
-    </ul>
+
+    <h3 class="svc-title">For you &amp; your family</h3>
+    <div class="cols">
+      <ul class="list">
+        <li><div><b>Quick tech help</b><span>One question or fix, up to 15 minutes</span></div><div class="p">$19</div></li>
+        <li><div><b>Tech help session</b><span>One on one, up to 45 minutes ($59 for a full hour)</span></div><div class="p">$45</div></li>
+        <li><div><b>Phone or tablet setup, basic</b><span>Get your new device ready, up to 30 minutes</span></div><div class="p">$39</div></li>
+        <li><div><b>Phone or tablet setup, extended</b><span>Setup, main apps and settings explained, up to 60 minutes</span></div><div class="p">$59</div></li>
+        <li><div><b>Data transfer</b><span>Photos, contacts and apps to your new device</span></div><div class="p">from $59</div></li>
+      </ul>
+      <ul class="list">
+        <li><div><b>Setup + data transfer</b><span>One old and one new device, up to 60 minutes</span></div><div class="p">$79</div></li>
+        <li><div><b>Phone bill check</b><span>Up to 30 minutes; we explain your charges and options</span></div><div class="p">$29</div></li>
+        <li><div><b>Online Safety Check</b><span>We check suspicious texts and calls, turn on 2-step verification and spam filters, and put your number on the free Do Not Call list</span></div><div class="p">$59</div></li>
+        <li><div><b>Photo &amp; Storage Rescue</b><span>Phone full? We free up space and back up your photos safely</span></div><div class="p">$59</div></li>
+        <li><div><b>Home tech help</b><span>We come to you, first hour; $35 per extra 30 minutes</span></div><div class="p">$99</div></li>
+      </ul>
+    </div>
+
+    <h3 class="svc-title">For your business</h3>
+    <div class="pkgs">
+      <div class="pkg">
+        <div class="pkg-top"><b>Small Business Starter</b><span class="pkg-price">$199</span></div>
+        <p>Get found on Google and make it easy for customers to reach you.</p>
+        <ul class="ticks">
+          <li>Google Business Profile, so you show up on Google Maps</li>
+          <li>WhatsApp Business with greeting and away messages</li>
+          <li>QR code for Google reviews</li>
+          <li>Account security: 2-step verification and recovery</li>
+        </ul>
+      </div>
+      <div class="pkg plus">
+        <div class="pkg-top"><b>Small Business Starter Plus</b><span class="pkg-price">$299</span></div>
+        <p>Everything in Starter, plus a professional email for your business.</p>
+        <ul class="ticks">
+          <li>Everything in Starter</li>
+          <li>Your own domain, like yourbusiness.com</li>
+          <li>Business email (Google Workspace), like info@yourbusiness.com</li>
+          <li>Email set up on your phone and computer</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">Everything is set up with you and in your name. Domain and email subscription fees are paid separately. Need business cards, flyers or a website? See <a href="#design">Design &amp; Print</a> and <a href="#websites">Websites</a>.</p>
   </div>
 </section>
 
