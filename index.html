@@ -98,8 +98,8 @@ h2{font-size:clamp(30px,3.4vw,40px);line-height:1.08;letter-spacing:-.02em;margi
 .svc-head .sub{margin-bottom:0}
 .svc-cta .note{margin-top:12px}
 .svc-title{font-size:22px;color:var(--blue);margin:34px 0 12px}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(24px,4vw,56px)}
-.cols .list+.list{border-top:1px solid var(--line)}
+.list.cols{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column;column-gap:clamp(24px,4vw,56px);border-top:0}
+.list.cols li:nth-child(5n+1){border-top:1px solid var(--line)}
 .pkgs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .pkg{border:1px solid var(--line);border-radius:16px;padding:22px 24px;background:#fff}
 .pkg.plus{border:2px solid var(--blue);background:var(--sky)}
@@ -110,7 +110,7 @@ h2{font-size:clamp(30px,3.4vw,40px);line-height:1.08;letter-spacing:-.02em;margi
 .ticks{list-style:none;margin:0;padding:0}
 .ticks li{position:relative;padding:5px 0 5px 26px;font-size:15px}
 .ticks li:before{content:"✓";position:absolute;left:0;color:var(--red);font-weight:700}
-@media(max-width:860px){.svc-head,.cols,.pkgs{grid-template-columns:minmax(0,1fr)}.cols .list+.list{border-top:0}}
+@media(max-width:860px){.svc-head,.pkgs{grid-template-columns:minmax(0,1fr)}.list.cols{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}.list.cols li:nth-child(5n+1){border-top:0}.list.cols li:first-child{border-top:1px solid var(--line)}}
 footer{background:var(--ink);color:#c5cbe0;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer a{color:#fff}
@@ -172,22 +172,18 @@ section[id]{scroll-margin-top:72px}
     </div>
 
     <h3 class="svc-title">For you &amp; your family</h3>
-    <div class="cols">
-      <ul class="list">
+    <ul class="list cols">
         <li><div><b>Quick tech help</b><span>One question or fix, up to 15 minutes</span></div><div class="p">$19</div></li>
         <li><div><b>Tech help session</b><span>One on one, up to 45 minutes ($59 for a full hour)</span></div><div class="p">$45</div></li>
         <li><div><b>Phone or tablet setup, basic</b><span>Get your new device ready, up to 30 minutes</span></div><div class="p">$39</div></li>
         <li><div><b>Phone or tablet setup, extended</b><span>Setup, main apps and settings explained, up to 60 minutes</span></div><div class="p">$59</div></li>
         <li><div><b>Data transfer</b><span>Photos, contacts and apps to your new device</span></div><div class="p">from $59</div></li>
-      </ul>
-      <ul class="list">
         <li><div><b>Setup + data transfer</b><span>One old and one new device, up to 60 minutes</span></div><div class="p">$79</div></li>
         <li><div><b>Phone bill check</b><span>Up to 30 minutes; we explain your charges and options</span></div><div class="p">$29</div></li>
         <li><div><b>Online Safety Check</b><span>We check suspicious texts and calls, turn on 2-step verification and spam filters, and put your number on the free Do Not Call list</span></div><div class="p">$59</div></li>
         <li><div><b>Photo &amp; Storage Rescue</b><span>Phone full? We free up space and back up your photos safely</span></div><div class="p">$59</div></li>
         <li><div><b>Home tech help</b><span>We come to you, first hour; $35 per extra 30 minutes</span></div><div class="p">$99</div></li>
       </ul>
-    </div>
 
     <h3 class="svc-title">For your business</h3>
     <div class="pkgs">
